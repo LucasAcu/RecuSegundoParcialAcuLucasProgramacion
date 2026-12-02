@@ -1,0 +1,328 @@
+Ejercicios de Aprobación No Directa (APND) 
+
+Parte A - Selección de estructuras de datos
+Situación 1 
+Representar la agenda semanal organizada en días y horarios. 
+
+ agenda = {
+    lunes{
+        "10:30" : "Jose"
+        "12:30" : "Carlos"
+    }
+    martes{
+        "10:30" : "Marta"
+        "13:00" : "Lucas"
+    }
+ }
+
+Situación 2 
+
+Guardar la información fija de un médico. 
+
+with open("medicos.json","r",encoding="utf-8") as archivo:
+    los_medicos = json.load(archivo)
+
+    matricula = int(input("Ingrese el codigo: ))
+    nombre = input("Ingrese el nombre: ")
+    especialidad = input("Ingrese el apellido: )
+
+medico = {
+    "matricula":matricula,
+    "nombre": nombre,
+    "especialidad": especialidad,
+}
+
+los_medicos.append(medico)
+
+with open("medicos.json","w",encoding="utf-8") as archivo:
+    json.dump(los_medicos,archivo,indent=4)
+    print("Informacion del medico guardada correctamente.")
+
+Situación 3 
+
+Evitar pacientes duplicados. 
+
+ 
+
+Situación 4 
+
+Buscar rápidamente un paciente mediante su DNI. 
+
+ dni_buscado = input("Ingrese el dni buscado: ")
+
+ with open("pacientes.json","r",encoding="utf-8") as archivo:
+    pacientes = json.load(archivo)
+
+ for i in range(len(pacientes)):
+    if pacientes[i]["dni"] = dni_buscado:
+        print(pacientes[i])
+
+Situación 5 
+
+Relacionar cada especialidad con todos los médicos que pertenecen a ella. 
+
+
+ 
+
+Situación 6 
+
+Guardar todos los turnos registrados respetando el orden en que fueron creados. 
+
+ with open("medicos.json","r",encoding="utf-8") as archivo:
+    medicos = json.load(archivo)
+
+    opcion = "s"
+
+    while opcion == "s":
+        turno = input("Ingrese el turno: ")
+
+        medico = {
+            "turno":turno
+        }
+        medicos.append(medico)
+
+        opcion = input("Desea seguir ingresando? s/n: ")
+
+with open("medicos.json","w",encoding="utf-8") as archivo:
+    medicos = json.dump(medicos,archivo,indent=4)
+
+
+Situación 7 
+
+Representar únicamente los días de atención disponibles evitando repeticiones. 
+
+Situación 8 
+
+Conservar toda la información cuando el sistema finaliza. 
+
+
+
+Parte B - Diseño y Razonamiento 
+
+Ejercicio 1 
+
+Un desarrollador propone almacenar la información de los pacientes utilizando cuatro listas independientes. 
+
+dnis=[]
+nomres=[]
+obras_sociales =[]
+telefonos=[]
+
+
+Responder: 
+
+¿Qué problemas puede generar este diseño? 
+El probela que tiene este diseño es que los datos se quedan almacenados en distintas listas,
+lo que dificulta el relacionar los datos con un paciente
+
+¿Cómo afectaría una eliminación? 
+Esto afectaria enormemente a una eliminacion porque al no poder relacionar los datos
+tendrias que hacerlo uno por uno y manualmente, en vez de eliminar todo por paciente
+
+¿Qué estructura utilizaría en su lugar? 
+yo utilizaria una lista de diccionarios
+
+Justifique
+Una lista de diccionarios haria que los datos queden juntos y ordenados por pacientes y facilitaria enormemente relacionar
+los datos para luego eliminar a un paciente con todos sus datos
+
+ 
+
+Ejercicio 2 
+
+Diseñe una estructura adecuada para representar un turno médico. 
+No escriba un programa. 
+Únicamente diseñe la estructura y justifique por qué la eligió. 
+
+ 
+turnos_medicos = {
+    Lunes{
+        "10:30":pacienteA,
+        "12:30":pacienteB
+    }
+    Martes{
+        "10:30":pacienteC,
+        "12:30":pacienteD
+    }
+}
+Elegi un diccionario anidado por dias porque me facilita buscar los horarios segun los dias
+y los pacientes segun los horarios
+
+
+Ejercicio 3 
+
+Explique las diferencias entre: 
+almacenar información únicamente en memoria;  
+almacenar información en archivos JSON.  
+Indique ventajas y desventajas de cada alternativa. 
+
+Memoria
+Es mas sencilla de implementar
+no tener que cargar y guardar agregar, modificar o eliminar algo
+pero cuando cerrar el programa los datos se pierden
+
+Json
+Es mas compleja de implementar
+Tenes que abrir y cargar los datos desde el archivo cada que queres hacer algo 
+y luego volver a llamarlos desde archivos en modo de escritura para guardar los cambios
+pero la inforamcion queda guardada y no se pierde al cerrar el programa
+
+
+Ejercicio 4 
+Explique por qué un diccionario resulta más adecuado que una lista cuando la búsqueda principal se realiza utilizando un identificador único. 
+
+Porque para buscar un dato en especifico lo haces mediante una clave, lo que garantiza que te muestre exactamente lo que estabas buscando,
+ademas en un diccionario los datos estan mas ordenados lo que hace mas facil su busqueda
+ 
+
+Parte C - Análisis de código 
+
+Código 1 
+
+ pacientes = {}
+
+ pacientes["123"] = "Juan"
+ pacientes["123"] = "Pedro"
+
+print(pacientes)
+
+Responder: 
+¿El programa funciona?  
+si
+¿Qué imprimirá?  
+"123":Pedro
+¿Por qué?  
+Porque esta guardando la misma clave "123" pero distintos nombres,
+al ser pedro el ultimo nombre escrito, sobreescribe a juan y queda guardado pedro
+¿Qué característica del diccionario produce ese comportamiento?  
+La clave, porque en los 2 casos es la misma
+¿Cómo podría evitar perder el dato anterior? 
+Moficicando una clave para que los nombres se guarden en claves diferentes
+ 
+
+
+Código 2 
+
+agenda =[
+    ["08:00","Libre"],
+    ["09:00","Ocupado"]
+]
+
+print(agenda[1][0])
+
+Responder: 
+¿Qué estructura aparece? 
+una lista de listas
+¿Qué imprimirá? 
+"09:00"
+¿Por qué se utilizan dos índices? 
+el primer indice indica la fila y el segundo la columna
+¿En qué situaciones reales utilizaría una estructura similar? 
+podria servir con una lista de alumnos que muestre el nombre del alumno y si esta aprobado o no
+ 
+
+Parte D - Análisis de diseño 
+
+Un compañero afirma: 
+"Podría desarrollar todo el sistema utilizando únicamente listas." 
+Responder. 
+1¿Está de acuerdo? 
+2Justifique. 
+3¿Qué ventajas tendría? 
+4¿Qué desventajas aparecerían? 
+5¿Qué estructuras utilizaría usted y por qué? 
+
+ 1-si estoy de acuerdo
+ 2-porque aceptan todo tipo de datos, se puede guardar,modificar, eliminar datos 
+ y aceptan duplicados
+ 3-podria usar todo tipo de datos, me dejaria guardar,modificar, eliminar y aceptaria duplicados
+ seria sencillo de usar para muchas cosas
+ 4- para codigos largos se dificultaria la distinccion de las listas segun su uso
+ 5- utilizaria lista de diccionarios porque solucionaria el problema de indentificar que es cada cosa es codigos largos
+
+
+ 
+
+Parte E - Preguntas de selección múltiple 
+Respecto a los diccionarios en Python: 
+A-Permiten almacenar información mediante pares clave-valor. 
+B-Las claves deben ser únicas. 
+C-Un diccionario puede contener listas u otros diccionarios como valores 
+D-Es posible acceder a un elemento utilizando su clave. 
+E-Dos claves iguales almacenarán dos registros diferentes. 
+F-Son adecuados para representar entidades como productos, pacientes o alumnos. 
+
+ A-B-D-F
+
+Respecto a las listas: 
+A-Mantienen el orden de inserción. 
+B-Permiten elementos duplicados. 
+C-Sus elementos pueden modificarse. 
+D-Todos los elementos deben ser del mismo tipo. 
+E-Permiten acceder mediante índices. 
+F-Son adecuadas para almacenar colecciones ordenadas de elementos. 
+
+ 
+
+Respecto a las tuplas: 
+A-Son estructuras mutables. 
+B-Una vez creadas no es posible modificar sus elementos. 
+C-Pueden almacenar distintos tipos de datos. 
+D-Son apropiadas para representar información fija. 
+E-Permiten acceder mediante índices. 
+F-Siempre ocupan más memoria que las listas. 
+
+B-C-D
+
+Respecto a los conjuntos (set): 
+A-No permiten elementos duplicados. 
+B-Son adecuados para eliminar elementos repetidos. 
+C-Permiten acceder mediante índices. 
+D-Pueden utilizarse para representar colecciones de elementos únicos. 
+E-Mantienen necesariamente el orden de inserción. 
+F-Admiten operaciones como unión e intersección. 
+
+ A-B-D-F
+
+Respecto a las matrices en Python: 
+A-Generalmente se representan mediante listas anidadas. 
+B-Son apropiadas para representar información organizada en filas y columnas. 
+C-Permiten acceder a un elemento indicando fila y columna. 
+D-Python posee una estructura nativa llamada matrix. 
+E-Pueden recorrerse utilizando ciclos anidados. 
+F-Todos sus elementos deben ser obligatoriamente del mismo tipo. 
+
+ A-B-C-E
+
+Respecto al manejo de archivos JSON: 
+A-Permite conservar la información luego de finalizar la ejecución del programa. 
+B-Puede almacenar listas y diccionarios. 
+C-Es ampliamente utilizado para intercambiar información entre aplicaciones. 
+D-Cada modificación realizada en memoria se guarda automáticamente en el archivo. 
+E-Si el archivo no existe, el programa debe contemplar esa situación. 
+F-JSON permite representar información estructurada. 
+
+ A-B-C-F
+
+Respecto al manejo de archivos en Python: 
+A-El modo "r" permite leer un archivo. 
+B-El modo "w" sobrescribe el contenido existente. 
+C-El modo "a" agrega información al final del archivo. 
+D-La instrucción with open(...) facilita el cierre correcto del archivo. 
+E-Los archivos únicamente pueden almacenar texto plano. 
+F-La persistencia permite conservar datos entre distintas ejecuciones. 
+
+ A-C
+
+Respecto a la modularización: 
+A-Permite dividir un programa en partes con responsabilidades específicas. 
+B-Facilita el mantenimiento del software. 
+C-Evita completamente la necesidad de utilizar funciones. 
+D-Favorece la reutilización del código. 
+E-Todos los módulos deben ejecutarse directamente. 
+F-Contribuye a desarrollar programas más organizados. 
+
+ A-B-D-F
+
+ 
+

@@ -1,0 +1,12 @@
+[
+    {
+        "codigo": "4321",
+        "nombre": "IPHONE",
+        "categoria": "electronico",
+        "precio": 1500.0,
+        "stock": 500,
+        "stock_minimo": 5,
+        "proveedor": "samsung",
+        "estado": "stock normal"
+    }
+]
